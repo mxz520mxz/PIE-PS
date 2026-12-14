@@ -1,4 +1,4 @@
-"""Converted PIE scenes. Targets are separate from the seven network inputs."""
+"""Converted PIE scenes."""
 import pickle
 from pathlib import Path
 
@@ -14,7 +14,7 @@ def load_scene(path, require_target=False, time_prefix_ratio=1.0):
     if not 0 < time_prefix_ratio <= 1:
         raise ValueError("time_prefix_ratio must be in (0, 1]")
     with Path(path).open("rb") as stream:
-        scene = pickle.load(stream)  # Converted scene files must come from a trusted source.
+        scene = pickle.load(stream)
     h, w = int(scene["H"]), int(scene["W"])
     if (h, w) != (256, 256):
         raise ValueError("The supported scene geometry is 256 x 256")
@@ -56,7 +56,6 @@ def load_scene(path, require_target=False, time_prefix_ratio=1.0):
         for target, value in zip(padded_lights, lights):
             target[row, :count] = value[start:end]
         padded_polarity[row, :count] = polarity[start:end]
-    # Preserve the trained model's per-scene normalization and pixel ordering.
     valid_time = padded_time[padded_mask > 0]
     t_min, t_max = valid_time.min(), valid_time.max()
     if t_max - t_min > 1e-8:

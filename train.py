@@ -28,7 +28,6 @@ def read_config(path):
 
 @torch.no_grad()
 def validate(model, dataset, device):
-    # no_grad keeps reusable CUDA graph buffers compatible with the next training step.
     model.eval()
     errors = []
     for batch in dataset:
@@ -67,7 +66,6 @@ def main():
     np.random.seed(tc["seed"])
     torch.manual_seed(tc["seed"])
     torch.cuda.manual_seed_all(tc["seed"])
-    # Path/content overlap is checked, but test targets and metrics are never used here.
     splits = load_splits(args.manifest, args.data_root)
     fingerprint = {split: [sha256(p) for p in paths] for split, paths in splits.items()}
     train_ds = SceneDataset(splits["train"], require_target=True, time_prefix_ratio=tc["time_prefix_ratio"])

@@ -38,9 +38,7 @@ test partitions, with paths relative to the dataset directory. The evaluation
 command below uses the 42 test scenes.
 
 For custom scenes, follow [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) and provide a
-manifest with `train`, `validation`, and `test` lists. Define partitions by object
-or capture sequence. Repeated paths and byte-identical files are rejected.
-Load scene files and checkpoints from trusted sources.
+manifest with `train`, `validation`, and `test` lists.
 
 ## Training
 

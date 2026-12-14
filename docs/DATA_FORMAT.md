@@ -17,6 +17,4 @@ vectors with a nonnegative z component.
 
 The loader sorts observations by pixel and timestamp, normalizes timestamps per
 scene, scales PIE rates to [-1, 1] when their range is nonzero, and masks padding.
-Pixel positions are represented as `(x / W, y / H)`. Model inputs are prepared from
-observations independently of ground-truth normals. The loader does not require a
-known contrast threshold or observation reliability labels.
+Pixel positions are represented as `(x / W, y / H)`.

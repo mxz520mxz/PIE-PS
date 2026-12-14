@@ -243,7 +243,6 @@ class PIEPS(nn.Module):
         coarse_normal,
     ):
         mask_bool = pixel_mask > 0
-        # Final-normal supervision must reach the guide branch through these cues.
         n0 = coarse_normal
         a_k = (n0.unsqueeze(1) * pixel_l_k).sum(dim=-1)
         a_k1 = (n0.unsqueeze(1) * pixel_l_k1).sum(dim=-1)
@@ -314,8 +313,7 @@ class PIEPS(nn.Module):
 
     def _score_observations(self, score_in, pixel_mask):
         if self.training and self.checkpoint_scorer:
-            # Recompute stateless scorer activations during backward. Every PIE
-            # is retained; the scene graph and its BatchNorm are not recomputed.
+            # Recompute scorer activations during backward to save memory.
             chunk_size = int(self.scorer_pixel_chunk) or score_in.shape[0]
             logit = torch.cat([
                 checkpoint(self._scorer_chunk, score_in[start:start + chunk_size],

@@ -1,4 +1,4 @@
-"""Model configuration, checkpoint loading and the single training objective."""
+"""Model configuration, checkpoint loading and losses."""
 import hashlib
 import json
 import math
@@ -56,7 +56,6 @@ def build_model(config, device):
 
 
 def load_model(path, device):
-    # Checkpoints, like converted pickle scenes, must come from a trusted source.
     payload = torch.load(path, map_location="cpu", weights_only=False)
     if "model_config" in payload:
         config = canonical_model_config(payload["model_config"])

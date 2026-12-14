@@ -1,4 +1,4 @@
-"""Explicit dataset partitions; no benchmark-based checkpoint selection."""
+"""Train, validation and test partitions."""
 import json
 from pathlib import Path
 

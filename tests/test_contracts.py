@@ -1,4 +1,4 @@
-"""Input separation, split integrity, and final-loss gradient connectivity."""
+"""Scene loading, split integrity, and gradient connectivity."""
 import copy
 import json
 import pickle
@@ -99,8 +99,6 @@ class Contracts(unittest.TestCase):
         scores = torch.randn(19, 6, 80, device="cuda:0", requires_grad=True)
         mask = torch.ones(19, 6, device="cuda:0")
         mask[::2, -2:] = 0
-        # Compare the changed memory-management path directly, avoiding unrelated
-        # nondeterministic graph scatter reductions in this equivalence check.
         original = model._score_observations(scores, mask)[1]
         original.square().sum().backward()
         input_grad = scores.grad.detach().clone()
